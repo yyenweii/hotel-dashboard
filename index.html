@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Booking Analytics — Data Maturity Workshop 2025</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="data.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <h1>🏨 Hotel Booking Analytics</h1>
+  <span class="badge">Data Maturity Workshop · May 2025</span>
+</header>
+
+<!-- Nav -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showPage('revenue')">💰 Revenue Loss</button>
+  <button class="nav-tab" onclick="showPage('agent')">✈️ Travel Agent vs Direct</button>
+  <button class="nav-tab" onclick="showPage('special')">⭐ Special Requests</button>
+  <button class="nav-tab" onclick="showPage('exec')">📊 Executive Dashboard</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE 1: REVENUE LOSS -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="page-revenue" class="page active">
+  <div class="page-header">
+    <h2>Revenue Loss Analysis</h2>
+    <p>How much revenue is being lost to cancellations — and when does it hurt most?</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="label">Total Bookings</div>
+      <div class="value" style="color:var(--navy)">85,373</div>
+      <div class="sub">Both hotels · 2015–2017</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="label">Cancellations</div>
+      <div class="value">28,441</div>
+      <div class="sub">33.3% cancellation rate</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="label">Revenue Lost</div>
+      <div class="value">€12.25M</div>
+      <div class="sub">39.4% of potential revenue</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">Revenue Retained</div>
+      <div class="value">€18.84M</div>
+      <div class="sub">60.6% kept</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="label">Avg Loss / Cancel</div>
+      <div class="value">€279</div>
+      <div class="sub">Per cancelled booking</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="label">Avg Daily Rate</div>
+      <div class="value">€104</div>
+      <div class="sub">Peaks at €187 in August</div>
+    </div>
+  </div>
+
+  <div class="insight-banner red">
+    <span class="icon">🔍</span>
+    <span><strong>Key finding:</strong> August alone loses €2.21M — peak season rooms are hardest to re-sell after last-minute cancellations, making this loss largely unrecoverable. Reducing cancellation rate by 10pp would recover ~€3.3M annually.</span>
+  </div>
+
+  <div class="chart-grid cols-2">
+    <div class="chart-card" style="grid-column: span 2">
+      <div class="chart-title">Monthly Revenue Lost to Cancellations</div>
+      <div class="chart-sub">August peak: €2.21M lost in a single month</div>
+      <canvas id="monthlyLossChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-grid cols-2">
+    <div class="chart-card">
+      <div class="chart-title">Revenue Lost by Hotel Type</div>
+      <div class="chart-sub">City Hotel loses nearly 2× more than Resort</div>
+      <canvas id="hotelLossChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Cancellation Rate by Hotel Type</div>
+      <div class="chart-sub">City Hotel: 42.2% vs Resort: 28.1%</div>
+      <canvas id="hotelCancelChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE 2: TRAVEL AGENT VS DIRECT -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="page-agent" class="page">
+  <div class="page-header">
+    <h2>Are Travel Agents Still Valuable?</h2>
+    <p>Comparing booking channels by cancellation risk, volume and revenue per night</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card red">
+      <div class="label">TA/TO Bookings</div>
+      <div class="value">68,095</div>
+      <div class="sub">79.8% of all bookings</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="label">TA/TO Cancel Rate</div>
+      <div class="value">31.2%</div>
+      <div class="sub">vs 15.0% direct rate</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">Direct Avg ADR</div>
+      <div class="value">€116</div>
+      <div class="sub">€6 more than TA/TO</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="label">Online TA Cancel</div>
+      <div class="value">35.6%</div>
+      <div class="sub">Highest segment · 51K bookings</div>
+    </div>
+  </div>
+
+  <div class="insight-banner red">
+    <span class="icon">🔍</span>
+    <span><strong>Root cause:</strong> TA/TO channels account for 79.8% of bookings but cancel at 31.2% — more than double the direct rate of 15.0%. Direct bookings also earn €6 more per night. The hotel is over-reliant on its most unreliable channel.</span>
+  </div>
+
+  <div class="chart-grid cols-2">
+    <div class="chart-card">
+      <div class="chart-title">Cancellation Rate by Distribution Channel</div>
+      <div class="chart-sub">TA/TO dominates volume AND cancellations</div>
+      <canvas id="channelCancelChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Cancel Rate by Market Segment</div>
+      <div class="chart-sub">Online TA is the biggest problem segment</div>
+      <canvas id="segmentChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-grid cols-2">
+    <div class="chart-card">
+      <div class="chart-title">Cancel Rate: Direct vs Via Agent</div>
+      <div class="chart-sub">Direct bookings cancel at half the rate</div>
+      <canvas id="agentCancelChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Average Daily Rate: Direct vs Via Agent</div>
+      <div class="chart-sub">Direct guests pay more AND cancel less</div>
+      <canvas id="agentADRChart"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-banner amber">
+    <span class="icon">💡</span>
+    <span><strong>Insight:</strong> Corporate has the lowest cancel rate (12.8%) AND a stable ADR. An opportunity to grow this segment while reducing dependency on volatile OTA channels.</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE 3: SPECIAL REQUESTS -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="page-special" class="page">
+  <div class="page-header">
+    <h2>Do Engaged Customers Cancel Less?</h2>
+    <p>Special requests, lead time and guest loyalty as predictors of booking commitment</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card red">
+      <div class="label">0 Special Requests</div>
+      <div class="value">33.7%</div>
+      <div class="sub">Cancel rate · 42,784 bookings</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">3+ Special Requests</div>
+      <div class="value">5.6–17%</div>
+      <div class="sub">Up to 6× lower cancel rate</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="label">New Guest Cancel Rate</div>
+      <div class="value">28.5%</div>
+      <div class="sub">82,453 new guest bookings</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">Repeat Guest Cancel Rate</div>
+      <div class="value">8.3%</div>
+      <div class="sub">3.4× lower than new guests</div>
+    </div>
+  </div>
+
+  <div class="insight-banner green">
+    <span class="icon">✅</span>
+    <span><strong>Key insight:</strong> Special requests are a proxy for booking commitment. Customers who make 3+ requests cancel at only 5.6–17.4% vs 33.7% for those with no requests. Repeat guests cancel at 8.3% — the most reliable customer segment.</span>
+  </div>
+
+  <div class="chart-grid cols-3">
+    <div class="chart-card">
+      <div class="chart-title">Cancel Rate by Special Requests</div>
+      <div class="chart-sub">More requests = more committed</div>
+      <canvas id="specialChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Cancel Rate by Lead Time</div>
+      <div class="chart-sub">Earlier bookings cancel more</div>
+      <canvas id="leadTimeChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">New vs Repeat Guest</div>
+      <div class="chart-sub">Repeat guests are 3.4× more reliable</div>
+      <canvas id="guestTypeChart"></canvas>
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <span class="label">External Dataset — Eurostat Portugal Tourism 2015–2017</span>
+  </div>
+
+  <div class="chart-grid cols-2">
+    <div class="chart-card">
+      <div class="chart-title">Hotel Bookings vs National Tourism Growth</div>
+      <div class="chart-sub">Portugal arrivals grew 31.6% — is the hotel keeping pace?</div>
+      <canvas id="tourismChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">National Hotel Occupancy Rate (Portugal)</div>
+      <div class="chart-sub">Eurostat benchmark vs hotel's own occupancy</div>
+      <canvas id="occupancyChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PAGE 4: EXECUTIVE DASHBOARD -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="page-exec" class="page">
+  <div class="page-header">
+    <h2>Executive Dashboard</h2>
+    <p>Three levers. One goal: cut 33.3% cancellation rate to under 20%</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="label">Total Bookings</div>
+      <div class="value" style="color:var(--navy)">85,373</div>
+      <div class="sub">Both hotels</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="label">Cancellation Rate</div>
+      <div class="value">33.3%</div>
+      <div class="sub">Target: &lt; 20%</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="label">Revenue Lost</div>
+      <div class="value">€12.25M</div>
+      <div class="sub">To cancellations</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">Revenue Retained</div>
+      <div class="value">€18.84M</div>
+      <div class="sub">Actual revenue</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">Direct Cancel Rate</div>
+      <div class="value">15.0%</div>
+      <div class="sub">vs 31.2% via agent</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="label">Engaged Guest Rate</div>
+      <div class="value">21.9%</div>
+      <div class="sub">Cancel rate w/ request</div>
+    </div>
+  </div>
+
+  <div class="levers-grid">
+    <div class="lever-card">
+      <div class="lever-num">Lever 1</div>
+      <div class="lever-action">Booking Channel</div>
+      <div class="lever-impact">Direct 15% vs Agent 31%</div>
+      <canvas id="lever1Chart"></canvas>
+    </div>
+    <div class="lever-card">
+      <div class="lever-num">Lever 2</div>
+      <div class="lever-action">Guest Engagement</div>
+      <div class="lever-impact">Requests halve cancel risk</div>
+      <canvas id="lever2Chart"></canvas>
+    </div>
+    <div class="lever-card">
+      <div class="lever-num">Lever 3</div>
+      <div class="lever-action">Guest Loyalty</div>
+      <div class="lever-impact">Repeat guests 3.4× reliable</div>
+      <canvas id="lever3Chart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-grid cols-2" style="margin-bottom:16px">
+    <div class="chart-card">
+      <div class="chart-title">Monthly Cancellation Trend</div>
+      <div class="chart-sub">Seasonal patterns across 2015–2017</div>
+      <canvas id="execTrendChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Revenue: Retained vs Lost by Hotel</div>
+      <div class="chart-sub">City Hotel drives the majority of revenue loss</div>
+      <canvas id="execRevenueChart"></canvas>
+    </div>
+  </div>
+
+  <div class="action-box">
+    <h3>🎯 Recommended Actions</h3>
+    <div class="actions">
+      <div class="action-item">
+        <div class="num">①</div>
+        <div class="act">Grow direct bookings</div>
+        <div class="imp">Cut cancel rate from 31% to 15% — every direct booking won back recovers ~€279</div>
+      </div>
+      <div class="action-item">
+        <div class="num">②</div>
+        <div class="act">Encourage special requests</div>
+        <div class="imp">A simple prompt at booking halves cancellation risk for that guest segment</div>
+      </div>
+      <div class="action-item">
+        <div class="num">③</div>
+        <div class="act">Build a loyalty programme</div>
+        <div class="imp">Repeat guests cancel 3.4× less — only 3.4% of guests currently are repeat visitors</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  Source: Hotel booking dataset (Resort + City Hotel) · Jul 2015 – Aug 2017 · External: Eurostat Portugal Tourism Data
+  <br>Data Maturity Workshop · Taylor's University MAC Programme · May 2025
+</footer>
+
+<script src="charts.js"></script>
+</body>
+</html>
